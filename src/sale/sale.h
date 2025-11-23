@@ -1,15 +1,15 @@
 #ifndef SALE_H
 #define SALE_H
 
-#include "client.h"
-#include "item.h"
+#include "../client/client.h"
+#include "../item/item.h"
 
-#define MAX_PRODUCTS 5
+#define MAX_ITEMS 10
 
 typedef struct Sale {
     int cod;
     Client* client;
-    Item* items[MAX_PRODUCTS];
+    Item* items[MAX_ITEMS];
     int items_count;
 } Sale;
 

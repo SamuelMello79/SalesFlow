@@ -10,11 +10,12 @@ Client* createClient(int cod, const char* name, const char* document) {
     strcpy(client->document, document);
     return client;
 };
+
 void freeClient(Client* client) {
     free(client);
 }
+
 void printClient(const Client* client) {
     printf("Client: %s\n", client->name);
     printf("Document: %s\n", client->document);
 }
-

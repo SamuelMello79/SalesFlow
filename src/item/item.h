@@ -1,7 +1,7 @@
 #ifndef ITEM_H
 #define ITEM_H
 
-#include "product.h"
+#include "../product/product.h"
 
 typedef struct Item
 {

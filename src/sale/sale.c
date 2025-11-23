@@ -12,7 +12,7 @@ Sale* createSale(int cod, Client* client) {
 }
 
 int addItemToSale(Sale* sale, Item* item) {
-    if (sale->items_count >= MAX_PRODUCTS) {
+    if (sale->items_count >= MAX_ITEMS) {
         return 0;
     }
     sale->items[sale->items_count] = item;

@@ -1,7 +1,7 @@
 #ifndef PRODUCT_H
 #define PRODUCT_H
 
-#include "class.h"
+#include "../class/class.h"
 
 typedef struct Product {
     int cod;
@@ -10,7 +10,7 @@ typedef struct Product {
     Class* cls;
 } Product;
 
-Product* createProduct(int cod, const char* descriprition, float value, Class* cls);
+Product* createProduct(int cod, const char* description, float value, Class* cls);
 void freeProduct(Product* product);
 void printProduct(const Product* product);
 
