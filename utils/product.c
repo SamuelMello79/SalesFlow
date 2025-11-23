@@ -9,6 +9,7 @@ Product* createProduct(int cod, const char* descriprition, float value, Class* c
     strcpy(product->description, descriprition);
     product->value = value;
     product->cls = cls;
+    return product;
 }
 
 void freeProduct(Product* product) {

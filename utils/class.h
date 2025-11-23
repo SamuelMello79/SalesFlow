@@ -8,5 +8,6 @@ typedef struct Class {
 
 Class* createClass(int cod, const char* description);
 void freeClass(Class* cls);
+void printClass(const Class* cls);
 
 #endif

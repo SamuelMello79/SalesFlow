@@ -11,9 +11,12 @@ int main() {
     Product* p1 = createProduct(1, "Notebook Acer Nitro 5", 2500.00, cls);
     Product* p2 = createProduct(2, "Notebook Acer Nitro 2", 2200.00, cls);
 
+    Item* item1 = createItem(1, p1, 2);
+    Item* item2 = createItem(2, p2, 1);
+
     Sale* sale = createSale(1, client);
-    addProductToSale(sale, p1);
-    addProductToSale(sale, p2);
+    addItemToSale(sale, item1);
+    addItemToSale(sale, item2);
 
     showSale(sale);
 }

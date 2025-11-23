@@ -8,6 +8,7 @@ Client* createClient(int cod, const char* name, const char* document) {
     client->cod = cod;
     strcpy(client->name, name);
     strcpy(client->document, document);
+    return client;
 };
 void freeClient(Client* client) {
     free(client);

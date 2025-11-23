@@ -7,22 +7,24 @@ Sale* createSale(int cod, Client* client) {
     Sale* sale = malloc(sizeof(Sale));
     sale->cod = cod;
     sale->client = client;
-    sale->products_count = 0;
+    sale->items_count = 0;
+    return sale;
 }
 
-int addProductToSale(Sale* sale, Product* product) {
-    if (sale->products_count >= MAX_PRODUCTS) {
+int addItemToSale(Sale* sale, Item* item) {
+    if (sale->items_count >= MAX_PRODUCTS) {
         return 0;
     }
-    sale->products[sale->products_count] = product;
-    sale->products_count++;
+    sale->items[sale->items_count] = item;
+    sale->items_count++;
     return 1;
 }
 
 float calculateTotalSale(const Sale* sale) {
     float sum = 0.0f;
-    for (int i = 0; i < sale->products_count; i++) {
-        sum += sale->products[i]->value;
+    for (int i = 0; i < sale->items_count; i++) {
+        int qntde = sale->items[i]->qntde;
+        sum += sale->items[i]->product->value * qntde;
     }
     return sum;
 }
@@ -32,12 +34,12 @@ void showSale(const Sale* sale) {
     printClient(sale->client);
 
     printf("\n==== PRODUCTS ====\n");
-    for (int i = 0; i < sale->products_count; i++) {
-        printProduct(sale->products[i]);
+    for (int i = 0; i < sale->items_count; i++) {
+        printItem(sale->items[i]);
     }
 
     printf("\n==================\n");
-    printf("Total = R$%.2f\n", calculateTotalSale(sale));
+    printf("TOTAL COMPRA = R$%.2f\n", calculateTotalSale(sale));
 }
 
 void freeSale(Sale* sale) {
